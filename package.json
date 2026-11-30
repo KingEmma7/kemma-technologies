@@ -6,6 +6,7 @@
     "tooling/next-root-glob"
   ],
   "scripts": {
+    "predev": "npm run generate:content",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -27,6 +28,7 @@
     "build:vinext": "vite build",
     "prestart:vinext": "npm run generate:content",
     "start:vinext": "vite preview",
+    "predeploy:vinext": "npm run generate:content",
     "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
@@ -47,6 +49,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.0-rc.5",
+    "@mdx-js/mdx": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20",

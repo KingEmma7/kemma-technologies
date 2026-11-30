@@ -2,6 +2,7 @@ import { z } from "zod";
 import { parse as parseYaml } from "yaml";
 import { PRODUCTS, type Product } from "./products";
 import { PROJECT_MDX_BY_SLUG } from "./generated/content-manifest";
+import { splitProjectSource } from "./content-sources.mjs";
 
 /**
  * What kind of work a project is. A project can be more than one — ISGM is both
@@ -49,16 +50,16 @@ const projectSchema = z.object({
 export type ProjectMeta = z.infer<typeof projectSchema> & { slug: string };
 
 function parseProjectFile(raw: string, filename: string): { data: unknown; content: string } | null {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
-  if (!match) {
+  const source = splitProjectSource(raw);
+  if (!source) {
     console.warn(`[projects] Missing frontmatter block in ${filename}`);
     return null;
   }
 
   try {
     return {
-      data: parseYaml(match[1]),
-      content: raw.slice(match[0].length),
+      data: parseYaml(source.frontmatter),
+      content: source.body,
     };
   } catch (error) {
     console.warn(`[projects] Invalid YAML in ${filename}:`, error);

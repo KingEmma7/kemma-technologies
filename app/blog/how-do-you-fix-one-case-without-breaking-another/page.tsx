@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "@/components/site/ContentFragment";
+import { splitArticleBlocks } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
 import styles from "./page.module.css";
@@ -23,7 +24,7 @@ const slug = (text: string) =>
 
 export default async function WeekFiveArticle() {
   const source = ARTICLE_MD_BY_SLUG["how-do-you-fix-one-case-without-breaking-another"];
-  const [titleBlock, byline, ...body] = source.trim().split(/\n\n/);
+  const [titleBlock, byline, ...body] = splitArticleBlocks(source);
   const headings = body
     .filter((block) => block.startsWith("## "))
     .map((block) => block.slice(3));
@@ -35,7 +36,7 @@ export default async function WeekFiveArticle() {
           <Link href="/blog">Blog</Link> / <Link href="/blog/series/open-source-everyday">Open Source Everyday</Link> / Week 5
         </nav>
         <h1>{titleBlock.replace(/^# /, "")}</h1>
-        <div className={styles.byline}><MDXRemote source={byline} /></div>
+        <div className={styles.byline}><ContentFragment source={byline} /></div>
       </header>
       <figure className={styles.cover}>
         <Image
@@ -64,7 +65,7 @@ export default async function WeekFiveArticle() {
             block.startsWith("## ") ? (
               <h2 key={index} id={slug(block.slice(3))}>{block.slice(3)}</h2>
             ) : (
-              <MDXRemote key={index} source={block} />
+              <ContentFragment key={index} source={block} />
             ),
           )}
           <Link className={styles.back} href="/blog/series/open-source-everyday">

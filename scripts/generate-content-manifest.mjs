@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { compileContentFragments } from "./compile-content-fragments.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,6 +48,7 @@ export const PUBLIC_BASE64_BY_PATH = ${JSON.stringify({ "design/kemma-original.p
   const outDir = path.dirname(outPath);
   await mkdir(outDir, { recursive: true });
   await writeFile(outPath, generated);
+  await compileContentFragments(projects, articles, outDir);
 }
 
 await main();
