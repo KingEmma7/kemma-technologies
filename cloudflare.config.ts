@@ -6,6 +6,12 @@ export default defineConfig({
     entrypoint: "./worker/website/entry.ts",
     compatibilityDate: "2026-11-21",
     compatibilityFlags: ["nodejs_compat"],
+    previewUrls: false,
+    observability: {
+      enabled: true,
+      redactQueryString: true,
+      logs: { enabled: true, invocationLogs: false },
+    },
     triggers: [triggers.scheduled({ schedule: "15 3 * * *" })],
     assets: {
       htmlHandling: "none",
