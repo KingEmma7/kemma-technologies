@@ -12,11 +12,25 @@ export function Sculpture() {
     const element = host.current;
     if (!element) return;
     let cancelled = false;
+    let started = false;
     let dispose: (() => void) | undefined;
+    const autoLoad = matchMedia(
+      "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    let observer: IntersectionObserver | undefined;
+    const stopObserving = () => {
+      observer?.disconnect();
+      observer = undefined;
+    };
     const load = async () => {
+      started = true;
       try {
         const { createSculpture } = await import("./sculpture-scene");
         if (cancelled) return;
+        if (!requested && !autoLoad.matches) {
+          started = false;
+          return;
+        }
         dispose = createSculpture(element, () => {
           setAvailable(false);
           setUnavailable(true);
@@ -28,23 +42,32 @@ export function Sculpture() {
       }
     };
 
-    const autoLoad = matchMedia(
-      "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
-    let observer: IntersectionObserver | undefined;
+    const syncObserver = () => {
+      if (!autoLoad.matches) {
+        stopObserving();
+        return;
+      }
+      if (started || observer) return;
+
+      const nextObserver = new IntersectionObserver((entries) => {
+        if (observer !== nextObserver || !autoLoad.matches ||
+          !entries.some((entry) => entry.isIntersecting)) return;
+        stopObserving();
+        void load();
+      }, { rootMargin: "150px" });
+      observer = nextObserver;
+      nextObserver.observe(element);
+    };
     if (requested) {
       void load();
-    } else if (autoLoad.matches) {
-      observer = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer?.disconnect();
-        if (autoLoad.matches) void load();
-      }, { rootMargin: "150px" });
-      observer.observe(element);
+    } else {
+      autoLoad.addEventListener("change", syncObserver);
+      syncObserver();
     }
     return () => {
       cancelled = true;
-      observer?.disconnect();
+      if (!requested) autoLoad.removeEventListener("change", syncObserver);
+      stopObserving();
       dispose?.();
     };
   }, [requested]);
