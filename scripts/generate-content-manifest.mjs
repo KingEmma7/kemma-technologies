@@ -11,16 +11,15 @@ async function readTextFiles(dir, extensions) {
   const files = entries
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .filter((name) => extensions.includes(path.extname(name)));
+    .filter((name) => extensions.includes(path.extname(name)))
+    .sort();
 
+  // Read in parallel but insert in sorted order so the generated manifest is deterministic.
+  const sources = await Promise.all(files.map((file) => readFile(path.join(absoluteDir, file), "utf8")));
   const map = {};
-  await Promise.all(
-    files.map(async (file) => {
-      const slug = path.basename(file, path.extname(file));
-      const absolutePath = path.join(absoluteDir, file);
-      map[slug] = await readFile(absolutePath, "utf8");
-    }),
-  );
+  files.forEach((file, index) => {
+    map[path.basename(file, path.extname(file))] = sources[index];
+  });
 
   return map;
 }
