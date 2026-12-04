@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "@/components/site/ContentFragment";
+import { splitArticleBlocks } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
 import styles from "./page.module.css";
@@ -29,7 +30,7 @@ const examples = [
 
 export default async function MaintainerFeedbackArticle() {
   const source = ARTICLE_MD_BY_SLUG["the-best-feedback-ive-received-so-far"];
-  const blocks = source.trim().split(/\n\n/);
+  const blocks = splitArticleBlocks(source);
   if (blocks.length !== 37) throw new Error("Maintainer feedback draft structure changed");
 
   return (
@@ -42,7 +43,7 @@ export default async function MaintainerFeedbackArticle() {
 
       <header className={styles.header}>
         <h1>{blocks[0].replace(/^# /, "")}</h1>
-        <div className={styles.lead}><MDXRemote source={blocks[1]} /></div>
+        <div className={styles.lead}><ContentFragment source={blocks[1]} /></div>
         <p className={styles.author}>Emmanuel Tagbor · Open Source Everyday</p>
       </header>
 
@@ -52,7 +53,7 @@ export default async function MaintainerFeedbackArticle() {
       </figure>
 
       <div className={styles.body}>
-        <div className={styles.intro}><MDXRemote source={blocks[2]} /></div>
+        <div className={styles.intro}><ContentFragment source={blocks[2]} /></div>
 
         <div className={styles.examples}>
           {examples.map((example) => (
@@ -60,8 +61,8 @@ export default async function MaintainerFeedbackArticle() {
               <h2 id={`example-${example.name.toLowerCase()}`}>{example.name}</h2>
               <div className={styles.exampleBody}>
                 {example.blocks.map((index) => index === example.quote
-                  ? <blockquote key={index} className={styles.quote}><MDXRemote source={blocks[index]} /></blockquote>
-                  : <div key={index} className={index === example.blocks.at(-1) ? styles.sourceLink : undefined}><MDXRemote source={blocks[index]} /></div>)}
+                  ? <blockquote key={index} className={styles.quote}><ContentFragment source={blocks[index]} /></blockquote>
+                  : <div key={index} className={index === example.blocks.at(-1) ? styles.sourceLink : undefined}><ContentFragment source={blocks[index]} /></div>)}
               </div>
             </section>
           ))}
@@ -69,7 +70,7 @@ export default async function MaintainerFeedbackArticle() {
 
         <section className={styles.closing} aria-labelledby="closing-title">
           <h2 id="closing-title">What I’m taking forward</h2>
-          <div><MDXRemote source={blocks[35]} /><MDXRemote source={blocks[36]} /></div>
+          <div><ContentFragment source={blocks[35]} /><ContentFragment source={blocks[36]} /></div>
         </section>
         <Link className={styles.back} href="/blog/series/open-source-everyday">← Open Source Everyday</Link>
       </div>

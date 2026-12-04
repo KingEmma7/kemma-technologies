@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "@/components/site/ContentFragment";
+import { splitArticleBlocks, splitArticleTable } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
 import styles from "../two-weeks-of-open-source-everyday/page.module.css";
@@ -15,7 +16,7 @@ const headingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, ""
 
 export default async function WeeklyArticle() {
   const source = ARTICLE_MD_BY_SLUG["testing-the-behaviour-behind-the-fix"];
-  const [titleBlock, byline, ...body] = source.trim().split(/\n\n/);
+  const [titleBlock, byline, ...body] = splitArticleBlocks(source);
   const title = titleBlock.replace(/^# /, "");
   const headings = body.filter((block) => block.startsWith("## ")).map((block) => block.slice(3));
 
@@ -34,12 +35,12 @@ export default async function WeeklyArticle() {
       <div className={styles.prose}>
         {body.map((block, index) => {
           if (block.startsWith("|")) {
-            const rows = block.split("\n").map((row) => row.split("|").slice(1, -1).map((cell) => cell.trim()));
-            return <div key={index} className={styles.tableWrap} role="region" aria-label="Weekly contribution record, scroll horizontally for all columns" tabIndex={0}><table><caption>Weekly contribution record · status and stars checked 28 September 2026</caption><thead><tr>{rows[0].map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead><tbody>{rows.slice(2).map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}><MDXRemote source={cell} /></th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>;
+            const rows = splitArticleTable(block);
+            return <div key={index} className={styles.tableWrap} role="region" aria-label="Weekly contribution record, scroll horizontally for all columns" tabIndex={0}><table><caption>Weekly contribution record · status and stars checked 28 September 2026</caption><thead><tr>{rows[0].map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead><tbody>{rows.slice(2).map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}><ContentFragment source={cell} /></th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>;
           }
           if (block.startsWith("## ")) return <h2 key={index} id={headingId(block.slice(3))}>{block.slice(3)}</h2>;
           if (block.startsWith("### ")) return <h3 key={index} id={headingId(block.slice(4))}>{block.slice(4)}</h3>;
-          return <MDXRemote key={index} source={block} />;
+          return <ContentFragment key={index} source={block} />;
         })}
         <Link className={styles.back} href="/blog/series/open-source-everyday">← Back to Open Source Everyday</Link><br/><a className={styles.back} href="#main">Back to the top ↑</a>
       </div>
