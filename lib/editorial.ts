@@ -60,3 +60,13 @@ export const articles = [{
   imageAlt: "Open Source Everyday, Week 8: The best feedback I’ve received so far. Maintainers valued tests that catch real bugs, clear boundaries around a change, and honest reporting of verification limits. As of 31 October 2026: 48 PRs merged. A MiniSearch maintainer says, “That is the part most pull requests skip, so thank you for getting it right.” The MiniSearch repository had 606 GitHub stars on 31 October 2026. A small original portrait of Emmanuel Tagbor appears at top right. AI-assisted workflow.",
   recordDate: "Source reviewed 31 October 2026",
 }];
+
+export const standaloneArticles = [{
+  title: "I Passed All 5 Official Claude Certifications in 10 Days. Here's What Each One Covers and How I Prepared.",
+  description: "How I passed all five official Anthropic Claude certifications in 10 days: what each exam covers, my study path, the resources I used, and tips for you.",
+  href: "/blog/passed-all-5-claude-certifications-in-10-days",
+  image: "/editorial/claude-5-badges-grid.png",
+  imageAlt: "All five Claude certification badges: Developer Foundations, Architect Foundations, Associate Foundations, Developer Professional, Architect Professional.",
+  author: "Emmanuel Tagbor",
+  published: "4 December 2026",
+}];

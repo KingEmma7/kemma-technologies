@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.kemmatechnologies.com';
-const routes = ['blog', 'blog/series/open-source-everyday', 'blog/two-weeks-of-open-source-everyday', 'blog/testing-the-behaviour-behind-the-fix', 'blog/what-maintainers-noticed-that-i-missed', 'blog/how-do-you-fix-one-case-without-breaking-another', 'blog/six-weeks-of-open-source-contribution', 'blog/the-best-feedback-ive-received-so-far'];
+const routes = ['blog', 'blog/series/open-source-everyday', 'blog/two-weeks-of-open-source-everyday', 'blog/testing-the-behaviour-behind-the-fix', 'blog/what-maintainers-noticed-that-i-missed', 'blog/how-do-you-fix-one-case-without-breaking-another', 'blog/six-weeks-of-open-source-contribution', 'blog/the-best-feedback-ive-received-so-far', 'blog/passed-all-5-claude-certifications-in-10-days'];
 for (const route of routes) {
   const html = await readFile(`.next/server/app/${route}.html`, 'utf8');
   assert.ok(html.includes(new URL(`/${route}`, siteUrl).toString()), `${route}: canonical missing`);
@@ -47,3 +47,10 @@ assert.ok(!feedbackVisible.includes('Unpublished preview'), 'feedback preview la
 assert.ok(feedbackVisible.includes('/editorial/open-source-week8-maintainer-feedback.png'), 'cover missing');
 assert.ok(feedbackVisible.includes('A small original portrait of Emmanuel Tagbor'), 'cover alt text missing');
 console.log('Feedback article route, source links, content and cover passed.');
+
+const claudeCerts = await readFile('.next/server/app/blog/passed-all-5-claude-certifications-in-10-days.html', 'utf8');
+const claudeCertsVisible = claudeCerts.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+for (const text of ['all five official Anthropic Claude certifications', 'CCDV-F', 'CCAR-P', '720', 'Andela and Anthropic', 'anthropic-partners.skilljar.com', 'Verified on Credly', 'Emmanuel Tagbor']) assert.ok(claudeCertsVisible.includes(text), `missing Claude certs article detail: ${text}`);
+assert.ok(claudeCertsVisible.includes('/editorial/claude-5-badges-grid.png'), 'Claude certs cover missing');
+assert.ok(claudeCertsVisible.includes('target="_blank"') && claudeCertsVisible.includes('noopener'), 'external links should open in a new tab');
+console.log('Claude certifications article route, content, cover and external links passed.');
