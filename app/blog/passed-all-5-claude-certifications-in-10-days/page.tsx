@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "@/components/site/ContentFragment";
 import { articleMdxComponents as baseArticleMdxComponents } from "@/components/editorial/ArticleMdx";
 import type { MDXComponents } from "mdx/types";
 import { standaloneArticles } from "@/lib/editorial";
@@ -113,7 +113,7 @@ export default async function ClaudeCertificationsArticle() {
               );
             }
             return (
-              <MDXRemote key={index} source={block} components={articleMdxComponents} />
+              <ContentFragment key={index} source={block} components={articleMdxComponents} />
             );
           })}
           <Link className={styles.back} href="/blog">
