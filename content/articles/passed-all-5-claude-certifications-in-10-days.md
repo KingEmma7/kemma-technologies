@@ -6,7 +6,9 @@ None of this would have happened without the Andela and Anthropic partnership. M
 
 ## The five exams, and why each one matters
 
-All five are scenario-based. You get a situation, some evidence, and several answers that all sound reasonable. Your job is to pick the one that fixes the root cause in a way that fits the problem. That style of thinking is the real skill being tested, and it's the same thing clients pay for.
+All five are scenario-based. You get a situation, some evidence, and several answers that all sound reasonable.
+
+<PullQuote>Your job is to pick the one that fixes the root cause in a way that fits the problem. That style of thinking is the real skill being tested, and it's the same thing clients pay for.</PullQuote>
 
 **1. Claude Certified Developer - Foundations (CCDV-F), 25 Nov.**
 This is the builder's entry point. It covers calling the Claude API, building agents and tool use, prompt and context engineering, evaluation, security, and keeping cost and tokens under control. If you ship anything on Claude, this one gives you the shared vocabulary.
@@ -47,11 +49,11 @@ For each exam I followed the same loop:
 
 1. **Read the official exam guide first.** Anthropic publishes the domains, weights, and task statements, plus sample questions. I used those to rank what to study by weight and by how likely it was to be a gap for me.
 2. **Take the official course for that track.** The Skilljar courses are the closest thing to the source material.
-3. **Make a one-page cram sheet.** For each exam I wrote down the decision rules for each domain. For example, for CCDV-P: classify the failure before you retry, and put deterministic controls outside the model instead of relying on prompt rules.
+3. **Make a one-page cram sheet.** For each exam I wrote down the decision rules for each domain. For example, for CCDV-P: classify the failure before you retry, and <Accent>put deterministic controls outside the model instead of relying on prompt rules.</Accent>
 4. **Practice one question at a time.** I answered before seeing the explanation, then read why the right answer won and why each wrong one lost. I used an AI study coach to run this, with a rule of no repeated questions and a log of every answer, so I could see my weak objectives instead of guessing.
 5. **Rest between exams.** A tired brain falls for the plausible distractor, so I kept my study sessions short and my sleep intact.
 
-One pattern that helped across all five: the wrong answers usually fall into the same families. Prompt-only rules where a hook or code check is needed. Logging where prevention is needed. A bigger model where the root cause is elsewhere. More retries where the failure type needs a different response. Once you spot those, you answer faster and with more confidence.
+One pattern that helped across all five: the wrong answers usually fall into the same families. <Accent>Prompt-only rules where a hook or code check is needed.</Accent> Logging where prevention is needed. A bigger model where the root cause is elsewhere. More retries where the failure type needs a different response. Once you spot those, you answer faster and with more confidence.
 
 ## The resources I used
 
@@ -89,11 +91,13 @@ A quick note on the third-party sites: they're independent and not affiliated wi
 
 ## What I can now do for teams and clients
 
-The badges are nice. The skills are what I care about. Here's what I can bring to a project at Kemma Technologies:
+<PullQuote>The badges are nice. The skills are what I care about.</PullQuote>
+
+Here's what I can bring to a project at Kemma Technologies:
 
 - **Design and ship production Claude agents and integrations.** Right-sized architecture, solid tool design and MCP, proper error handling, and structured outputs that hold up.
 - **Set up Claude Code for a team.** Shared project configuration, hooks, and CI workflows, so the whole team gets the same standards instead of one person's setup.
-- **Add evals and guardrails.** Quality checks that gate releases, runtime controls that sit outside the prompt, and least-privilege access.
+- **Add evals and guardrails.** <Accent>Quality checks that gate releases, runtime controls that sit outside the prompt,</Accent> and least-privilege access.
 - **Keep costs and latency under control.** Caching, model routing, and token telemetry, so the bill and the response time stay predictable.
 - **Help non-technical teams adopt Claude well.** Prompting habits, review rules, data protection, and workflow design that people will actually follow.
 - **Explain it to stakeholders.** Clear architecture decisions, trade-offs, and a rollout plan leadership can sign off on.
@@ -104,7 +108,7 @@ The badges are nice. The skills are what I care about. Here's what I can bring t
 2. **Take the foundations exams first.** They're assumed knowledge for the Professional ones.
 3. **Ask for the per-domain score report right after each exam.** It shows exactly where you were thin. In my case, cost and caching, Claude Code team configuration, and lifecycle and observability came up more than once. I'm going back to those, and they're a good place to focus before any renewal.
 4. **Practice with explanations, not just scores.** The wrong-answer reasoning is where the learning is.
-5. **Look for the root cause.** In nearly every scenario, the best answer is the proportionate fix that removes the cause shown in the evidence.
+5. **Look for the root cause.** <Accent>In nearly every scenario, the best answer is the proportionate fix that removes the cause shown in the evidence.</Accent>
 6. **Space your exams with a rest day when you can, and protect your sleep.**
 7. **Skip the shortcuts.** Dumps and recalled questions risk your credential, and they don't build the skill you'll need on the job.
 8. **Check eligibility early.** These exams are taken through the Claude Partner Network, so find out how you can register before you plan dates.

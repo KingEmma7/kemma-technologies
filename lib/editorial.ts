@@ -63,6 +63,8 @@ export const articles = [{
 
 export const standaloneArticles = [{
   title: "I Passed All 5 Official Claude Certifications in 10 Days. Here's What Each One Covers and How I Prepared.",
+  headline: "I Passed All 5 Claude Certifications in 10 Days",
+  deck: "What each exam covers, how I prepared, and what I can build now",
   description: "How I passed all five official Anthropic Claude certifications in 10 days: what each exam covers, my study path, the resources I used, and tips for you.",
   href: "/blog/passed-all-5-claude-certifications-in-10-days",
   image: "/editorial/claude-5-badges-grid.png",

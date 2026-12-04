@@ -1,7 +1,8 @@
 .article { max-width:1240px; margin:0 auto; padding:60px 5% 100px; color:var(--ink); }
 .header { max-width:950px; margin-bottom:42px; }
 .series { text-transform:uppercase; letter-spacing:.14em; font-size:12px; color:var(--section-label); margin-bottom:22px; }
-.header h1 { white-space:normal; overflow-wrap:anywhere; font-size:clamp(34px,4.2vw,58px); line-height:1.08; letter-spacing:-.045em; font-weight:400; text-wrap:balance; }
+.header h1 { white-space:normal; overflow-wrap:anywhere; font-size:clamp(40px,5.2vw,72px); line-height:1.04; letter-spacing:-.05em; font-weight:400; text-wrap:balance; max-width:900px; }
+.dek { max-width:700px; margin-top:28px; font-size:clamp(20px,2.4vw,26px); line-height:1.5; letter-spacing:-.02em; color:var(--accent); text-wrap:balance; }
 .byline { color:var(--body-copy); font-size:14px; line-height:1.7; margin-top:26px; }
 .cover { margin:0 0 60px; }
 .cover img { width:100%; height:auto; display:block; border:1px solid var(--line); }
@@ -24,6 +25,9 @@
 .prose :global(ol) { list-style:decimal; }
 .prose :global(li) { margin-bottom:12px; }
 .prose :global(li > p) { margin:0 0 8px; }
+.prose :global(.articleAccent) { font-style:italic; font-family:Georgia,"Times New Roman",serif; color:var(--accent); background:color-mix(in srgb,var(--highlight) 14%,transparent); padding:0 .2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.prose :global(.articlePull) { margin:36px 0; padding:22px 0 22px 28px; border:0; border-left:3px solid var(--accent); font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:clamp(22px,2.5vw,30px); line-height:1.45; letter-spacing:-.02em; color:var(--ink); }
+.prose :global(.articlePull) p { margin:0; font-size:inherit; line-height:inherit; }
 .back { display:inline-block; margin-top:30px; font-size:14px; }
 .article a:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
-@media(max-width:800px) { .layout { grid-template-columns:1fr; gap:35px; } .contents { position:static; padding:24px; background:var(--soft); } .contents ol { gap:12px; } .article { padding-top:35px; } .prose { font-size:17px; } .prose h2 { font-size:28px; margin-top:45px; } .cover { margin-bottom:35px; } }
+@media(max-width:800px) { .layout { grid-template-columns:1fr; gap:35px; } .contents { position:static; padding:24px; background:var(--soft); } .contents ol { gap:12px; } .article { padding-top:35px; } .prose { font-size:17px; } .prose h2 { font-size:28px; margin-top:45px; } .cover { margin-bottom:35px; } .dek { margin-top:22px; font-size:19px; } .prose :global(.articlePull) { font-size:21px; padding-left:20px; } }
