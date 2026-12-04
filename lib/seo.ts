@@ -135,6 +135,36 @@ interface CreativeWorkInput {
 }
 
 /** Case-study schema. `creator` is Kemma; `client` maps to the commissioning org. */
+interface ArticleJsonLdInput {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  authorName: string;
+  datePublished: string;
+}
+
+export function articleJsonLd({
+  title,
+  description,
+  path,
+  image,
+  authorName,
+  datePublished,
+}: ArticleJsonLdInput): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: absoluteUrl(path),
+    datePublished,
+    author: { "@type": "Person", name: authorName },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    ...(image ? { image: absoluteUrl(image) } : {}),
+  };
+}
+
 export function creativeWorkJsonLd({
   title,
   summary,
