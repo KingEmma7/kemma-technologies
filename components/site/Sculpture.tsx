@@ -4,34 +4,80 @@ import { useEffect, useRef, useState } from "react";
 
 export function Sculpture() {
   const host = useRef<HTMLDivElement>(null);
+  const focusSculpture = useRef(false);
   const [available, setAvailable] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
     const element = host.current;
     if (!element) return;
     let cancelled = false;
+    let started = false;
     let dispose: (() => void) | undefined;
-    const observer = new IntersectionObserver(
-      async (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        try {
-          const { createSculpture } = await import("./sculpture-scene");
-          if (cancelled) return;
-          dispose = createSculpture(element, () => setAvailable(false));
-          setAvailable(Boolean(dispose));
-        } catch {
-          setAvailable(false);
-        }
-      },
-      { rootMargin: "150px" },
+    const autoLoad = matchMedia(
+      "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-    observer.observe(element);
+    let observer: IntersectionObserver | undefined;
+    const stopObserving = () => {
+      observer?.disconnect();
+      observer = undefined;
+    };
+    const load = async () => {
+      started = true;
+      try {
+        const { createSculpture } = await import("./sculpture-scene");
+        if (cancelled) return;
+        if (!requested && !autoLoad.matches) {
+          started = false;
+          return;
+        }
+        dispose = createSculpture(element, () => {
+          setAvailable(false);
+          setUnavailable(true);
+        });
+        setAvailable(Boolean(dispose));
+        setUnavailable(!dispose);
+      } catch {
+        if (!cancelled) setUnavailable(true);
+      }
+    };
+
+    const syncObserver = () => {
+      if (!autoLoad.matches) {
+        stopObserving();
+        return;
+      }
+      if (started || observer) return;
+
+      const nextObserver = new IntersectionObserver((entries) => {
+        if (observer !== nextObserver || !autoLoad.matches ||
+          !entries.some((entry) => entry.isIntersecting)) return;
+        stopObserving();
+        void load();
+      }, { rootMargin: "150px" });
+      observer = nextObserver;
+      nextObserver.observe(element);
+    };
+    if (requested) {
+      void load();
+    } else {
+      autoLoad.addEventListener("change", syncObserver);
+      syncObserver();
+    }
     return () => {
       cancelled = true;
-      observer.disconnect();
+      if (!requested) autoLoad.removeEventListener("change", syncObserver);
+      stopObserving();
       dispose?.();
     };
-  }, []);
+  }, [requested]);
+
+  useEffect(() => {
+    if (!available || !focusSculpture.current) return;
+    focusSculpture.current = false;
+    host.current?.focus({ preventScroll: true });
+  }, [available]);
+
   return (
     <div className="sculpture-area">
       <div
@@ -59,6 +105,24 @@ export function Sculpture() {
           </g>
         </svg>
       </div>
+      {!available && (!unavailable || requested) && (
+        <button
+          type="button"
+          className="sculpture-activate"
+          aria-controls="sculpture"
+          aria-disabled={requested}
+          onClick={() => {
+            if (requested) return;
+            focusSculpture.current = true;
+            setRequested(true);
+          }}
+        >
+          {unavailable ? "3D view unavailable" : requested ? "Loading 3D view…" : "Explore in 3D"}
+        </button>
+      )}
+      <p className="sr-only sculpture-status" role="status">
+        {unavailable && requested ? "The 3D view is unavailable on this device." : ""}
+      </p>
       <p id="sculpture-help" className="sr-only">
         Drag sideways or use arrow keys to turn the sculpture. Press Home to
         reset the view. Motion follows your device setting.
