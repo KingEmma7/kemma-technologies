@@ -49,6 +49,21 @@ const projectSchema = z.object({
 // client before publishing. Do not invent or round up numbers.
 export type ProjectMeta = z.infer<typeof projectSchema> & { slug: string };
 
+// Same-year ties follow this list so /work stays in the order the live site already shows.
+const SAME_YEAR_ORDER = [
+  "57republic",
+  "isgm-platform",
+  "estees-bakery",
+  "constract",
+  "kofi-asiedu-mahama",
+  "ars-wovenu-memorial-chapel",
+] as const;
+
+function sameYearOrder(slug: string) {
+  const index = (SAME_YEAR_ORDER as readonly string[]).indexOf(slug);
+  return index === -1 ? SAME_YEAR_ORDER.length : index;
+}
+
 function parseProjectFile(raw: string, filename: string): { data: unknown; content: string } | null {
   const source = splitProjectSource(raw);
   if (!source) {
@@ -81,7 +96,7 @@ export function getAllProjects(): ProjectMeta[] {
       return { slug, ...parsed.data } satisfies ProjectMeta;
     })
     .filter((p): p is ProjectMeta => p !== null)
-    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || sameYearOrder(a.slug) - sameYearOrder(b.slug));
 }
 
 export function getProjectBySlug(slug: string): { meta: ProjectMeta; content: string } | null {
