@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "ARS Pocket Privacy Notice",
   description:
-    "How ARS Pocket handles on-device settings, hymn audio, feedback, reminders, sharing and app updates.",
+    "How ARS Pocket handles on-device settings, hymn audio, feedback, reminders, app updates and Branch Locator testing.",
   path: "/ars-pocket/privacy",
 });
 
@@ -50,6 +50,17 @@ const sections = [
       { type: "paragraph", content: <>{"The team uses feedback to help users and improve the app."}</> },
       { type: "paragraph", content: <>{"The message travels over HTTPS through an ARS Pocket Cloudflare Worker to a private Telegram group. Cloudflare relays the submission and Telegram hosts it in that group. In addition to the fields listed above, Cloudflare may receive the IP address and other connection details needed to handle the request. Access is limited to people authorised by Kemma Technologies to handle ARS Pocket feedback. The providers' applicable service and data-protection terms govern their processing."}</> },
       { type: "paragraph", content: <>{"Feedback has no automatic expiry and may be retained without a fixed deletion date so the team can review product history. It is deleted manually when no longer needed or after a valid deletion request."}</> },
+    ],
+  },
+  {
+    id: "branch-locator",
+    title: "Branch Locator testing",
+    blocks: [
+      { type: "paragraph", content: <>This section applies to Android and iPhone test builds that include Branch Locator. You can search by town or browse branches without granting location access. When you tap <strong>Use my location</strong>, ARS Pocket ranks nearby branches on your device. Near Me requests approximate location on Android. On iPhone, location access applies while you use the feature. Your phone’s location service may look up the area online. You can change location access in your device settings.</> },
+      { type: "paragraph", content: <>When suggesting a map correction, you can capture your current location or add a Google Maps listing link. The review service receives the location or link you choose when you submit it. Refreshing the directory retrieves approved branch details without sending your device location or installation ID. Opening an in-app branch map requests tiles from <a className="text-link" href="https://openfreemap.org/privacy/">OpenFreeMap</a> for the branch area. The provider processes ordinary connection details, such as your IP address, and may log them for errors or security incidents. Directions and listing links open Google Maps when you tap them. The <a className="text-link" href="https://policies.google.com/privacy">Google Privacy Policy</a> applies when you use Google Maps.</> },
+      { type: "paragraph", content: <>When you submit a suggestion, confirmation or report, we store the branch, the details and any note you enter, the version of the submission rules you accepted, a support code and a random identifier for your app installation. Authorised reviewers use this information to check branch details and handle reports. <a className="text-link" href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> hosts the review service and processes connection details, including IP addresses. We use the IP address and installation identifier to limit abuse. When a reviewer blocks an abusive installation, the service retains a hash of that identifier for 90 days.</> },
+      { type: "paragraph", content: <>You may include your name and role at the branch when you send a suggestion or report. Your role may reveal a religious affiliation. Authorised reviewers use those details to assess your submission and keep them in the private review inbox. Approved branch map locations, addresses and phone numbers may appear in the directory until they are corrected or removed. Only submit contact details you are authorised to share. Testers should use fictional contact information.</> },
+      { type: "paragraph", content: <>We schedule private submissions and their review history for deletion from the active database after 90 days. To request earlier deletion, email <a className="text-link" href={`mailto:${SITE.arsPocketPrivacyEmail}`}>{SITE.arsPocketPrivacyEmail}</a>. If you saved your support code from the help section after submitting, include it in your email. <a className="text-link" href="https://developers.cloudflare.com/d1/reference/time-travel/">Cloudflare recovery backups</a> may retain deleted records for up to 30 more days. Report any published location, address or phone number from its branch page to request a correction or removal.</> },
     ],
   },
   {
@@ -112,7 +123,7 @@ export default function ArsPocketPrivacyPage() {
       <header className="privacy-header">
         <p className="context-label">ARS Pocket App</p>
         <h1 className="privacy-title">Privacy notice</h1>
-        <p className="privacy-date">Effective 19 October 2026 · Updated 29 October 2026</p>
+        <p className="privacy-date">Effective 19 October 2026 · Updated 6 December 2026</p>
         <p className="privacy-intro">
           ARS Pocket is developed and maintained by {SITE.name} for the Apostles
           Revelation Society worldwide.
