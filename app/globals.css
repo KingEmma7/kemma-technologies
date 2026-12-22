@@ -604,6 +604,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-bottom .solid-button { flex-shrink: 0; }
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding-block: var(--space-12) var(--space-20);
