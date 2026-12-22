@@ -5,7 +5,7 @@ import { ContentFragment } from "@/components/site/ContentFragment";
 import { splitArticleBlocks } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
-import styles from "./page.module.css";
+import styles from "../article.module.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -34,7 +34,7 @@ export default async function MaintainerFeedbackArticle() {
   if (blocks.length !== 37) throw new Error("Maintainer feedback draft structure changed");
 
   return (
-    <article className={styles.article}>
+    <article className={`wrap ${styles.article}`}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <Link href="/blog">Blog</Link>
         <span aria-hidden="true">/</span>
@@ -47,8 +47,8 @@ export default async function MaintainerFeedbackArticle() {
         <p className={styles.author}>Emmanuel Tagbor · Open Source Everyday</p>
       </header>
 
-      <figure className={styles.cover}>
-        <Image src="/editorial/open-source-week8-maintainer-feedback.png" alt="Open Source Everyday, Week 8: The best feedback I’ve received so far. Maintainers valued tests that catch real bugs, clear boundaries around a change, and honest reporting of verification limits. As of 31 October 2026: 48 PRs merged. A MiniSearch maintainer says, “That is the part most pull requests skip, so thank you for getting it right.” The MiniSearch repository had 606 GitHub stars on 31 October 2026. A small original portrait of Emmanuel Tagbor appears at top right. AI-assisted workflow." width={1672} height={941} priority unoptimized />
+      <figure className={`glass-card ${styles.cover}`}>
+        <Image src="/editorial/open-source-week8-maintainer-feedback.png" alt="Open Source Everyday, Week 8: The best feedback I’ve received so far. Maintainers valued tests that catch real bugs, clear boundaries around a change, and honest reporting of verification limits. As of 31 October 2026: 48 PRs merged. A MiniSearch maintainer says, “That is the part most pull requests skip, so thank you for getting it right.” The MiniSearch repository had 606 GitHub stars on 31 October 2026. A small original portrait of Emmanuel Tagbor appears at top right. AI-assisted workflow." width={1672} height={941} preload unoptimized />
         <figcaption>Contribution totals as of 31 October 2026.</figcaption>
       </figure>
 

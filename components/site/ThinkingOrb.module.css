@@ -1,0 +1,83 @@
+.stage {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.orb {
+  position: absolute;
+  width: 116%;
+  aspect-ratio: 1;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.light {
+  position: absolute;
+  inset: -6.25% -25%;
+  background: url("/design/orb-light.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.canvas, .still {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  clip-path: circle(47%);
+}
+
+.stage[data-paused="false"] .canvas[data-ready] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.stage[data-paused="false"] .canvas[data-ready]:active { cursor: grabbing; }
+.still { pointer-events: none; }
+.canvas[data-ready] + .still { display: none; }
+
+.tools {
+  display: none;
+  position: absolute;
+  bottom: 5%;
+  gap: var(--space-2);
+  align-items: center;
+  color: #ababba;
+  font-size: 13px;
+  user-select: none;
+}
+
+.stage:has(.canvas[data-ready]) .tools { display: flex; }
+
+.pause {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  margin-left: var(--space-1);
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  transition: color 150ms, background 150ms;
+}
+.pause:hover { background: #ffffff13; color: white; }
+
+@media (max-width: 760px) {
+  .stage {
+    width: min(100%, 420px);
+    aspect-ratio: 1.08;
+    margin-inline: auto;
+  }
+  .orb { width: 111%; top: 44%; }
+  .tools { bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage:has(.canvas[data-ready]) .tools { display: none; }
+  .canvas { pointer-events: none; }
+}

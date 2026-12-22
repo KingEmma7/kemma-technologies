@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-160 -40 960 720">
+  <defs>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#58ffe5" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#4cdffe"/>
+      <stop offset=".31" stop-color="#739fff"/>
+      <stop offset=".55" stop-color="#8071fc"/>
+      <stop offset=".69" stop-color="#ac6fff"/>
+      <stop offset=".84" stop-color="#ff80db"/>
+      <stop offset="1" stop-color="#ffaaa4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop offset=".32" stop-color="#0d0c11"/>
+      <stop offset=".8" stop-color="#100f18" stop-opacity=".97"/>
+      <stop offset=".9" stop-color="#10111a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#131022" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="sheen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <path id="arc" d="M-110 554C75 363 207 536 511 264S686 143 773 59"/>
+    <path id="wave" d="M-110 575C93 336 250 573 500 265S678 171 773 82"/>
+    <g id="strand" stroke-width=".8">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(1 77 446)"/>
+      <use xlink:href="#arc" transform="rotate(2 77 446)"/>
+      <use xlink:href="#wave" transform="rotate(1 540 213)"/>
+      <use xlink:href="#wave"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="url(#spectrum)">
+    <use xlink:href="#arc" stroke-width="104" opacity=".28" filter="url(#glow)"/>
+    <use xlink:href="#arc" stroke-width="18" opacity=".32" filter="url(#sheen)"/>
+    <use xlink:href="#wave" stroke-width="10" opacity=".18" filter="url(#sheen)"/>
+    <use xlink:href="#strand" opacity=".4"/>
+    <use xlink:href="#strand" transform="rotate(-3 320 320)" opacity=".2"/>
+    <use xlink:href="#strand" transform="rotate(5 320 320)" opacity=".14"/>
+    <use xlink:href="#strand" transform="rotate(9 320 320)" opacity=".08"/>
+  </g>
+  <circle cx="320" cy="320" r="239" fill="url(#shadow)"/>
+</svg>

@@ -5,7 +5,7 @@ import { ContentFragment } from "@/components/site/ContentFragment";
 import { splitArticleBlocks, splitArticleTable } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
-import styles from "../two-weeks-of-open-source-everyday/page.module.css";
+import styles from "../article.module.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: "Open Source Everyday: testing the behaviour behind the fix", description: "Emmanuel Tagbor on testing real user behaviour behind open-source fixes and learning from maintainer review, 21–27 September 2026.", path: "/blog/testing-the-behaviour-behind-the-fix", image: "/editorial/open-source-weekly-2026-09-21-27-v6.png", type: "article" }),
@@ -20,14 +20,14 @@ export default async function WeeklyArticle() {
   const title = titleBlock.replace(/^# /, "");
   const headings = body.filter((block) => block.startsWith("## ")).map((block) => block.slice(3));
 
-  return <article className={styles.article}>
+  return <article className={`wrap ${styles.article}`}>
     <header className={styles.header}>
       <nav className={styles.series} aria-label="Breadcrumb"><Link href="/blog">Blog</Link> / <Link href="/blog/series/open-source-everyday">Open Source Everyday</Link> / Article 02</nav>
       <h1>{title}</h1>
       <p className={styles.byline}>{byline}</p>
     </header>
-    <figure className={styles.cover}>
-      <Image src="/editorial/open-source-weekly-2026-09-21-27-v6.png" alt="Open Source Everyday, Week 3: Building, learning and contributing with AI. Codex and Cursor (Grok Bot). Total through 27 September 2026: 18 PRs submitted and 14 merged." width={1672} height={941} priority unoptimized />
+    <figure className={`glass-card ${styles.cover}`}>
+      <Image src="/editorial/open-source-weekly-2026-09-21-27-v6.png" alt="Open Source Everyday, Week 3: Building, learning and contributing with AI. Codex and Cursor (Grok Bot). Total through 27 September 2026: 18 PRs submitted and 14 merged." width={1672} height={941} preload unoptimized />
       <figcaption>Weekly record checked 28 September 2026.</figcaption>
     </figure>
     <div className={styles.layout}>

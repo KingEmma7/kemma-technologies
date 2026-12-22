@@ -1,6 +1,7 @@
 import {
   Hero,
   SelectedWork,
+  QuoteAndBrief,
   Capabilities,
   Studio,
   ContactBand,
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Hero />
       <SelectedWork />
       <Capabilities />
+      <QuoteAndBrief />
       <Studio />
       <ContactBand />
     </>

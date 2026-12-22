@@ -12,7 +12,7 @@ import {
   jsonLdScript,
   pageMetadata,
 } from "@/lib/seo";
-import styles from "./page.module.css";
+import styles from "../article.module.css";
 
 const post = standaloneArticles[0];
 const slug = "passed-all-5-claude-certifications-in-10-days";
@@ -43,7 +43,7 @@ export default async function ClaudeCertificationsArticle() {
   const headings = body.filter((block) => block.startsWith("## ")).map((block) => block.slice(3));
 
   return (
-    <article className={styles.article}>
+    <article className={`wrap ${styles.article}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -79,13 +79,13 @@ export default async function ClaudeCertificationsArticle() {
         {"deck" in post && post.deck ? <p className={styles.dek}>{post.deck}</p> : null}
         <p className={styles.byline}>{post.author} · {post.published}</p>
       </header>
-      <figure className={styles.cover}>
+      <figure className={`glass-card ${styles.cover}`}>
         <Image
           src={post.image}
           alt={post.imageAlt}
           width={1600}
           height={900}
-          priority
+          preload
           unoptimized
         />
         <figcaption>Verified on Credly</figcaption>

@@ -1,3 +1,4 @@
+import { BorderBeamCard } from "@/components/site/BorderBeamCard";
 import { ContactForm } from "@/components/site/ContactForm";
 import { PageIntro } from "@/components/site/PageIntro";
 import { pageMetadata } from "@/lib/seo";
@@ -16,8 +17,10 @@ export default function ContactPage() {
         title="Tell us about your project."
         description="Every project is quoted individually by Emmanuel. Share what you need, and he’ll review the scope and send you a personalised quote."
       />
-      <section data-quote-only="true" aria-label="Request a personalised quote">
-        <ContactForm />
+      <section className="wrap" data-quote-only="true" aria-label="Request a personalised quote">
+        <BorderBeamCard>
+          <ContactForm />
+        </BorderBeamCard>
       </section>
     </>
   );
