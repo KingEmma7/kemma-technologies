@@ -1,38 +1,60 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { observeSculpture } from "./observe-sculpture";
 import styles from "./classic.module.css";
-
 export function Sculpture() {
   const host = useRef<HTMLDivElement>(null);
+  const focusSculpture = useRef(false);
   const [available, setAvailable] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
     const element = host.current;
     if (!element) return;
     let cancelled = false;
+    let started = false;
     let dispose: (() => void) | undefined;
-    const observer = new IntersectionObserver(
-      async (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        try {
-          const { createSculpture } = await import("./sculpture-scene");
-          if (cancelled) return;
-          dispose = createSculpture(element, () => setAvailable(false));
-          setAvailable(Boolean(dispose));
-        } catch {
-          setAvailable(false);
-        }
-      },
-      { rootMargin: "150px" },
+    const autoLoad = matchMedia(
+      "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-    observer.observe(element);
+    const load = async () => {
+      if (started) return;
+      started = true;
+      try {
+        const { createSculpture } = await import("./sculpture-scene");
+        if (cancelled) return;
+        if (!requested && !autoLoad.matches) {
+          started = false;
+          return;
+        }
+        dispose = createSculpture(element, () => {
+          setAvailable(false);
+          setUnavailable(true);
+        });
+        setAvailable(Boolean(dispose));
+        setUnavailable(!dispose);
+      } catch {
+        if (!cancelled) setUnavailable(true);
+      }
+    };
+
+    const stop = requested ? undefined : observeSculpture(element, autoLoad, load);
+    if (requested) void load();
+
     return () => {
       cancelled = true;
-      observer.disconnect();
+      stop?.();
       dispose?.();
     };
-  }, []);
+  }, [requested]);
+
+  useEffect(() => {
+    if (!available || !focusSculpture.current) return;
+    focusSculpture.current = false;
+    host.current?.focus({ preventScroll: true });
+  }, [available]);
+
   return (
     <div className={styles.sculptureArea}>
       <div
@@ -61,6 +83,24 @@ export function Sculpture() {
           </g>
         </svg>
       </div>
+      {!available && (!unavailable || requested) && (
+        <button
+          type="button"
+          className={styles.sculptureActivate}
+          aria-controls="sculpture"
+          aria-disabled={requested}
+          onClick={() => {
+            if (requested) return;
+            focusSculpture.current = true;
+            setRequested(true);
+          }}
+        >
+          {unavailable ? "3D view unavailable" : requested ? "Loading 3D view…" : "Explore in 3D"}
+        </button>
+      )}
+      <p className="sr-only" role="status">
+        {unavailable && requested ? "The 3D view is unavailable on this device." : ""}
+      </p>
       <p id="sculpture-help" className="sr-only">
         Drag sideways or use arrow keys to turn the sculpture. Press Home to
         reset the view. Motion follows your device setting.
