@@ -83,6 +83,9 @@
     },
     "@next/eslint-plugin-next@16.4.6": {
       "fast-glob": "$fast-glob"
+    },
+    "satori": {
+      "fflate": "0.7.5"
     }
   },
   "type": "module"
