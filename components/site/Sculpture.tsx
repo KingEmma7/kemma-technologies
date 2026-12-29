@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { observeSculpture } from "./observe-sculpture";
 
 export function Sculpture() {
   const host = useRef<HTMLDivElement>(null);
@@ -17,12 +18,8 @@ export function Sculpture() {
     const autoLoad = matchMedia(
       "(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-    let observer: IntersectionObserver | undefined;
-    const stopObserving = () => {
-      observer?.disconnect();
-      observer = undefined;
-    };
     const load = async () => {
+      if (started) return;
       started = true;
       try {
         const { createSculpture } = await import("./sculpture-scene");
@@ -42,32 +39,12 @@ export function Sculpture() {
       }
     };
 
-    const syncObserver = () => {
-      if (!autoLoad.matches) {
-        stopObserving();
-        return;
-      }
-      if (started || observer) return;
+    const stop = requested ? undefined : observeSculpture(element, autoLoad, load);
+    if (requested) void load();
 
-      const nextObserver = new IntersectionObserver((entries) => {
-        if (observer !== nextObserver || !autoLoad.matches ||
-          !entries.some((entry) => entry.isIntersecting)) return;
-        stopObserving();
-        void load();
-      }, { rootMargin: "150px" });
-      observer = nextObserver;
-      nextObserver.observe(element);
-    };
-    if (requested) {
-      void load();
-    } else {
-      autoLoad.addEventListener("change", syncObserver);
-      syncObserver();
-    }
     return () => {
       cancelled = true;
-      if (!requested) autoLoad.removeEventListener("change", syncObserver);
-      stopObserving();
+      stop?.();
       dispose?.();
     };
   }, [requested]);
