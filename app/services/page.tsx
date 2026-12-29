@@ -42,7 +42,7 @@ export default function ServicesPage() {
       />
       <div className="services-detail wrap">
         {SERVICES.map((service, i) => (
-          <section className="service-detail" key={service.id} id={service.id}>
+          <section className="service-detail glass-card" key={service.id} id={service.id}>
             <div>
               <h2>{titles[i]}</h2>
               <p className="service-tagline">{service.tagline}</p>
@@ -83,7 +83,7 @@ export default function ServicesPage() {
           <p className="context-label section-label">How a project develops</p>
           <div className="process-grid">
             {process.map(([title, body]) => (
-              <div key={title}>
+              <div className="glass-card" key={title}>
                 <h2>{title}.</h2>
                 <p>{body}</p>
               </div>

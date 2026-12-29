@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { DistortionWaveButton } from "./DistortionWaveButton";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SITE } from "@/lib/site";
@@ -13,13 +14,18 @@ import {
   type ContactFormData,
 } from "@/lib/validations/contact";
 
+const subscribe = () => () => {};
+
 export function ContactForm() {
+  // This endpoint accepts JSON only. Never let the browser put a draft in a GET URL.
+  const canSubmit = useSyncExternalStore(subscribe, () => true, () => false);
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
   const pending = useRef(false);
   const {
     register,
+    setValue,
     handleSubmit,
     reset,
     formState: { errors },
@@ -27,6 +33,13 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: { preferredContact: "Email" },
   });
+  // The homepage quick start passes only a public project category.
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("projectType");
+    const choice = PROJECT_TYPES.find((type) => type === initial);
+    if (choice) setValue("projectType", choice);
+  }, [setValue]);
+
   const error = (name: FieldPath<ContactFormData>) =>
     errors[name]?.message ? (
       <span className="field-error" id={`${name}-error`}>
@@ -81,9 +94,10 @@ export function ContactForm() {
   }
 
   return (
-    <div className="contact-page-grid wrap">
+    <div className="contact-page-grid">
       <form
         className="contact-form"
+        method="post"
         onSubmit={handleSubmit(submit)}
         noValidate
         aria-label="Project enquiry"
@@ -93,7 +107,13 @@ export function ContactForm() {
           Emmanuel reviews each request personally. Scope, cost and payment
           terms are agreed before work begins. Fields marked * are required.
         </p>
-        <fieldset disabled={status === "loading"}>
+        <noscript>
+          <p>
+            To request a quote without JavaScript, <a href={`mailto:${SITE.email}`}>email Emmanuel</a>{" "}
+            or <a href={`https://wa.me/${SITE.whatsapp}`}>message him on WhatsApp</a>.
+          </p>
+        </noscript>
+        <fieldset disabled={!canSubmit || status === "loading"}>
           <legend className="sr-only">Your project enquiry</legend>
           <div className="sr-only" aria-hidden="true">
             <label>
@@ -188,9 +208,9 @@ export function ContactForm() {
           <p className="form-note">
             Your details are used to respond to this enquiry.
           </p>
-          <button className="solid-button" type="submit">
+          <DistortionWaveButton className="solid-button" type="submit">
             {status === "loading" ? "Sending request…" : "Request a quote"}
-          </button>
+          </DistortionWaveButton>
         </fieldset>
         {status === "success" && (
           <p className="form-status" role="status">

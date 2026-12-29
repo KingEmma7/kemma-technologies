@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { observeSculpture } from "./observe-sculpture";
-
+import styles from "./classic.module.css";
 export function Sculpture() {
   const host = useRef<HTMLDivElement>(null);
   const focusSculpture = useRef(false);
@@ -56,9 +56,10 @@ export function Sculpture() {
   }, [available]);
 
   return (
-    <div className="sculpture-area">
+    <div className={styles.sculptureArea}>
       <div
         id="sculpture"
+        className={styles.sculpture}
         ref={host}
         role={available ? "group" : "img"}
         aria-label={
@@ -70,22 +71,22 @@ export function Sculpture() {
         tabIndex={available ? 0 : undefined}
       >
         <svg
-          className="sculpture-fallback"
+          className={styles.sculptureFallback}
           viewBox="0 0 600 600"
           aria-hidden="true"
         >
           <g transform="translate(300 300)" strokeWidth="5">
-            <ellipse className="lens-one" cx="-104" rx="104" ry="162" opacity=".72" transform="rotate(-13 -104 0)" />
-            <ellipse className="lens-two" cx="0" rx="104" ry="162" opacity=".8" />
-            <ellipse className="lens-three" cx="104" rx="104" ry="162" opacity=".78" transform="rotate(13 104 0)" />
-            <ellipse className="lens-glint" cx="104" rx="93" ry="151" opacity=".35" transform="rotate(13 104 0)" />
+            <ellipse className={styles.lensOne} cx="-104" rx="104" ry="162" opacity=".72" transform="rotate(-13 -104 0)" />
+            <ellipse className={styles.lensTwo} cx="0" rx="104" ry="162" opacity=".8" />
+            <ellipse className={styles.lensThree} cx="104" rx="104" ry="162" opacity=".78" transform="rotate(13 104 0)" />
+            <ellipse className={styles.lensGlint} cx="104" rx="93" ry="151" opacity=".35" transform="rotate(13 104 0)" />
           </g>
         </svg>
       </div>
       {!available && (!unavailable || requested) && (
         <button
           type="button"
-          className="sculpture-activate"
+          className={styles.sculptureActivate}
           aria-controls="sculpture"
           aria-disabled={requested}
           onClick={() => {
@@ -97,7 +98,7 @@ export function Sculpture() {
           {unavailable ? "3D view unavailable" : requested ? "Loading 3D view…" : "Explore in 3D"}
         </button>
       )}
-      <p className="sr-only sculpture-status" role="status">
+      <p className="sr-only" role="status">
         {unavailable && requested ? "The 3D view is unavailable on this device." : ""}
       </p>
       <p id="sculpture-help" className="sr-only">

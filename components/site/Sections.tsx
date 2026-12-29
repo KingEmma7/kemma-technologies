@@ -1,167 +1,151 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Sculpture } from "./Sculpture";
+import { ArrowDown, ArrowUpRight, FileText, Mail, MessageCircle, Play } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { PROJECT_TYPES } from "@/lib/validations/contact";
+import { BorderBeamCard } from "./BorderBeamCard";
+import { DistortionWaveButton } from "./DistortionWaveButton";
+import { LiquidMetal } from "./LiquidMetal";
+import { MosaicRevealImage } from "./MosaicRevealImage";
+import { SoftBodyAvatars } from "./SoftBodyAvatars";
+import { ThinkingOrb } from "./ThinkingOrb";
+import { projectPresentation } from "./project-presentation";
 
 export function Hero() {
   return (
-    <section id="home" className="hero wrap" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <h1 id="hero-title">
-          Thoughtful design.
-          <br />
-          Serious
-          <br />
-          <span className="quiet-type">engineering.</span>
-        </h1>
-        <p className="hero-description">
-          We turn complex ideas into clear, dependable digital products.
-          Considered at every layer.
-        </p>
-        <Link className="primary-link" href="#work">
-          Explore our work{" "}
-          <span className="round-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </Link>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="hero-inner wrap">
+        <div className="hero-copy">
+          <p className="hero-location">
+            <span aria-hidden="true" />
+            {SITE.location} <span>·</span> Working worldwide
+          </p>
+          <h1 id="hero-title">
+            Thoughtful{" "}<br />
+            design. Serious{" "}<br />
+            <LiquidMetal>engineering.</LiquidMetal>
+          </h1>
+          <p className="hero-description">
+            We turn complex ideas into clear, dependable digital products.
+            Considered at every layer.
+          </p>
+          <div className="hero-actions">
+            <DistortionWaveButton className="solid-button" href="#work">
+              Explore our work <ArrowDown size={18} aria-hidden="true" />
+            </DistortionWaveButton>
+            <DistortionWaveButton className="glass-button" href="/demos">
+              <Play size={15} strokeWidth={1.8} aria-hidden="true" /> View demos
+            </DistortionWaveButton>
+          </div>
+        </div>
+        <ThinkingOrb />
       </div>
-      <Sculpture />
     </section>
   );
 }
 
+const featured = [
+  ["isgm-platform", "Institutional platform", "Product design & full-stack engineering"],
+  ["estees-bakery", "Commerce experience", "Website & commerce"],
+  ["57republic", "Fashion commerce", "Website & commerce"],
+];
+const additional = [
+  ["constract", "Marketplace & business systems"],
+  ["kofi-asiedu-mahama", "Author platform & digital sales"],
+  ["ars-wovenu-memorial-chapel", "Community & institutional website"],
+];
+
 export function SelectedWork() {
   return (
-    <section
-      id="work"
-      className="work-section wrap"
-      aria-labelledby="work-title"
-    >
+    <section id="work" className="work-section wrap" aria-labelledby="work-title">
       <div className="section-heading">
-        <div>
-          <h2 id="work-title">Selected work</h2>
-        </div>
-        <p>
-          Different challenges.
-          <br />
-          The same care in the details.
-        </p>
+        <h2 id="work-title">Selected work</h2>
+        <Link className="text-link" href="/work">
+          View all work <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </div>
       <div className="featured-projects">
-        <Link
-          className="project project-isgm"
-          href="/work/isgm-platform"
-          aria-label="Explore ISGM case study"
-        >
-          <div className="project-stage">
-            <div className="stage-top">
-              <span>ISGM</span>
-              <span className="stage-discipline">Institutional platform</span>
-            </div>
-            <div className="browser-frame">
-              <Image
-                src="/design/isgm.png"
-                alt="ISGM homepage showing a smiling woman receiving her certificate"
-                width="1274"
-                height="716"
-                loading="lazy"
-                sizes="(max-width: 760px) 90vw, 45vw"
-              />
-            </div>
-          </div>
-          <div className="project-info">
-            <div>
-              <h3>A connected platform for ISGM.</h3>
-              <p>
-                ISGM <span>·</span> Product design & full-stack engineering
-              </p>
-            </div>
-            <span className="project-action">View case study</span>
-          </div>
-        </Link>
-        <Link
-          className="project project-bakery"
-          href="/work/estees-bakery"
-          aria-label="Explore Cakes by Estee case study"
-        >
-          <div className="project-stage">
-            <div className="stage-top">
-              <span>Cakes by Estee</span>
-              <span className="stage-discipline">Commerce experience</span>
-            </div>
-            <div className="browser-frame">
-              <Image
-                src="/design/bakery.png"
-                alt="Cakes by Estee storefront with its cake collection and ordering journeys"
-                width="1274"
-                height="716"
-                loading="lazy"
-                sizes="(max-width: 760px) 90vw, 45vw"
-              />
-            </div>
-          </div>
-          <div className="project-info">
-            <div>
-              <h3>Online ordering for Cakes by Estee.</h3>
-              <p>
-                Cakes by Estee <span>·</span> Website & commerce
-              </p>
-            </div>
-            <span className="project-action">View case study</span>
-          </div>
-        </Link>
-        <Link
-          className="project project-republic"
-          href="/work/57republic"
-          aria-label="Explore 57REPUBLIC case study"
-        >
-          <div className="project-stage">
-            <div className="stage-top">
-              <span>57REPUBLIC</span>
-              <span className="stage-discipline">Fashion commerce</span>
-            </div>
-            <div className="browser-frame">
-              <Image
-                src="/design/57republic.jpg"
-                alt="57REPUBLIC storefront featuring a Trosky graphic T-shirt"
-                width={1265}
-                height={712}
-                loading="lazy"
-                sizes="(max-width: 760px) 90vw, (max-width: 1100px) 45vw, 30vw"
-              />
-            </div>
-          </div>
-          <div className="project-info">
-            <div>
-              <h3>A storefront for 57REPUBLIC.</h3>
-              <p>57REPUBLIC <span>·</span> Website &amp; commerce</p>
-            </div>
-            <span className="project-action">View case study</span>
-          </div>
-        </Link>
+        {featured.map(([slug, discipline, role]) => {
+          const project = projectPresentation[slug];
+          return (
+            <Link key={slug} className={`project glass-card ${project.tone}`} title="View case study"
+              href={`/work/${slug}`} aria-label={`Explore ${project.name} case study`}>
+              <div className="stage-top">
+                <div>
+                  <h3>{project.name}</h3>
+                  <span>{discipline}</span>
+                </div>
+                <ArrowUpRight aria-hidden="true" size={21} />
+              </div>
+              <div className="project-stage">
+                {project.image && (
+                  <MosaicRevealImage
+                    src={project.image} alt={project.alt ?? project.name}
+                    sizes="(max-width: 760px) 85vw, 27vw"
+                  />
+                )}
+              </div>
+              <div className="project-info">
+                <p>{project.headline}</p>
+                <span>{role}</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
-      <details className="more-work">
-        <summary className="more-work-bar">
-          <span>More client projects</span>
-          <span className="details-symbol" aria-hidden="true" />
-        </summary>
-        <div className="additional-projects">
-          <Link className="work-row" href="/work/constract">
-            <h3>Constract</h3>
-            <p>Marketplace & business systems</p>
-          </Link>
-          <Link className="work-row" href="/work/kofi-asiedu-mahama">
-            <h3>Kofi Asiedu Mahama</h3>
-            <p>Author platform & digital sales</p>
-          </Link>
-          <Link className="work-row" href="/work/ars-wovenu-memorial-chapel">
-            <h3>Wovenu Memorial Chapel</h3>
-            <p>Community & institutional website</p>
-          </Link>
+      <div className="more-work">
+        <div>
+          <h3>More client projects</h3>
+          <p>Different challenges.<br />The same care in the details.</p>
+          <Link className="text-link" href="/work">Explore all work & products <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
-        <Link className="text-link work-index-link" href="/work">
-          Explore all work & products
-        </Link>
-      </details>
+        <div className="additional-projects">
+          {additional.map(([slug, description]) => (
+            <Link key={slug} className="work-row glass-card" href={`/work/${slug}`}>
+              <h3>{projectPresentation[slug].name}</h3>
+              <p>{description}</p>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function QuoteAndBrief() {
+  return (
+    <section id="quote" className="quote-showcase wrap" aria-labelledby="quote-title">
+      <div>
+        <p className="context-label section-label">Quote &amp; brief</p>
+        <h2 id="quote-title">What would you like to build?</h2>
+        <p>Every project is quoted individually by Emmanuel.</p>
+        <div className="direct-links">
+          <a href={`https://wa.me/${SITE.whatsapp}`} className="text-link">
+            <MessageCircle size={17} aria-hidden="true" /> WhatsApp
+          </a>
+          <a href={`mailto:${SITE.email}`} className="text-link">
+            <Mail size={17} aria-hidden="true" /> Email
+          </a>
+        </div>
+      </div>
+      <BorderBeamCard>
+        <form className="quick-start" action="/pricing#estimate" method="get">
+          <label htmlFor="project-type">Start a project</label>
+          <select name="projectType" id="project-type" defaultValue="">
+            <option value="">Choose a project type</option>
+            {PROJECT_TYPES.map((type) => <option key={type}>{type}</option>)}
+          </select>
+          <div className="quick-actions">
+            <DistortionWaveButton className="solid-button" type="submit">
+              Request a quote <ArrowUpRight size={17} aria-hidden="true" />
+            </DistortionWaveButton>
+            <Link href="/brief/crochet" className="brief-link" prefetch={false}>
+              <FileText size={20} aria-hidden="true" />
+              <span>Interactive brief<small>Private link required</small></span>
+            </Link>
+          </div>
+        </form>
+      </BorderBeamCard>
     </section>
   );
 }
@@ -174,14 +158,18 @@ export function Capabilities() {
       aria-labelledby="capabilities-title"
     >
       <div className="capabilities-intro">
-        <h2 id="capabilities-title">Design and engineering, together.</h2>
+        <div>
+          <p className="context-label section-label">Capabilities</p>
+          <h2 id="capabilities-title">Design and engineering, together.</h2>
+        </div>
         <p>
           From new websites to complex platforms, we help you plan, build and
           improve the systems your organisation depends on.
         </p>
       </div>
+      <SoftBodyAvatars />
       <div className="capabilities-list">
-        <details name="capabilities" open>
+        <details className="glass-card" name="capabilities" open>
           <summary>
             <h3>Digital platforms</h3>
             <span className="details-symbol" aria-hidden="true"></span>
@@ -199,7 +187,7 @@ export function Capabilities() {
             </ul>
           </div>
         </details>
-        <details name="capabilities">
+        <details className="glass-card" name="capabilities">
           <summary>
             <h3>Websites & commerce</h3>
             <span className="details-symbol" aria-hidden="true"></span>
@@ -217,7 +205,7 @@ export function Capabilities() {
             </ul>
           </div>
         </details>
-        <details name="capabilities">
+        <details className="glass-card" name="capabilities">
           <summary>
             <h3>Product engineering</h3>
             <span className="details-symbol" aria-hidden="true"></span>
@@ -308,9 +296,9 @@ export function ContactBand() {
       </div>
       <div className="contact-bottom">
         <p>A new product, a better website, or a problem worth untangling.</p>
-        <Link className="solid-button" href="/contact">
-          Start a conversation
-        </Link>
+        <DistortionWaveButton className="solid-button" href="/contact">
+          Start a conversation <ArrowUpRight size={18} aria-hidden="true" />
+        </DistortionWaveButton>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { observeSculpture } from "@/components/site/observe-sculpture";
+import { observeSculpture } from "@/components/editions/classic/observe-sculpture";
 
 afterEach(() => vi.unstubAllGlobals());
 

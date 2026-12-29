@@ -5,7 +5,7 @@ import { ContentFragment } from "@/components/site/ContentFragment";
 import { splitArticleBlocks } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
-import styles from "./page.module.css";
+import styles from "../article.module.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -30,7 +30,7 @@ export default async function WeekFiveArticle() {
     .map((block) => block.slice(3));
 
   return (
-    <article className={styles.article}>
+    <article className={`wrap ${styles.article}`}>
       <header className={styles.header}>
         <nav className={styles.series} aria-label="Breadcrumb">
           <Link href="/blog">Blog</Link> / <Link href="/blog/series/open-source-everyday">Open Source Everyday</Link> / Week 5
@@ -38,13 +38,13 @@ export default async function WeekFiveArticle() {
         <h1>{titleBlock.replace(/^# /, "")}</h1>
         <div className={styles.byline}><ContentFragment source={byline} /></div>
       </header>
-      <figure className={styles.cover}>
+      <figure className={`glass-card ${styles.cover}`}>
         <Image
           src="/editorial/open-source-week5-cover.png"
           alt="Open Source Everyday Week 5 cover, titled How do you fix one case without breaking another?, with Emmanuel Tagbor’s original portrait and cumulative totals of 32 submitted pull requests and 25 merged as of 12 October 2026."
           width={1672}
           height={941}
-          priority
+          preload
           unoptimized
         />
         <figcaption>Contribution totals as of 12 October 2026.</figcaption>

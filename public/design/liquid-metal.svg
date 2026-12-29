@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1=".1" x2=".08" y2=".83">
+      <stop stop-color="#999fbb"/>
+      <stop offset=".25" stop-color="#e4e4fa"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".68" stop-color="#cad8ed"/>
+      <stop offset="1" stop-color="#8386a4"/>
+    </linearGradient>
+    <linearGradient id="mirror" x1=".08" y1="0" x2=".03" y2=".84">
+      <stop stop-color="#fff"/>
+      <stop offset=".07" stop-color="#aebdd3"/>
+      <stop offset=".2" stop-color="#7b8299"/>
+      <stop offset=".34" stop-color="#a0a6bd"/>
+      <stop offset=".57" stop-color="#f6f7ff"/>
+      <stop offset=".7" stop-color="#fff"/>
+      <stop offset="1" stop-color="#878da4"/>
+    </linearGradient>
+    <linearGradient id="prism">
+      <stop stop-color="#a890ff"/>
+      <stop offset=".14" stop-color="#f4bcfd"/>
+      <stop offset=".24" stop-color="#ffdfa6"/>
+      <stop offset=".3" stop-color="#ff9994"/>
+      <stop offset=".41" stop-color="#b785fd"/>
+      <stop offset=".5" stop-color="#92c5ff"/>
+      <stop offset=".56" stop-color="#91ffe8"/>
+      <stop offset=".66" stop-color="#75c3ff"/>
+      <stop offset=".78" stop-color="#c39eff"/>
+      <stop offset=".87" stop-color="#ffaad6"/>
+      <stop offset="1" stop-color="#ffcb90"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".05" y1=".1" x2=".97" y2=".38">
+      <stop stop-color="#4b5e88"/>
+      <stop offset=".18" stop-color="#fff"/>
+      <stop offset=".34" stop-color="#d1c7f2" stop-opacity=".12"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#787c97" stop-opacity=".24"/>
+      <stop offset=".57" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset=".7" stop-color="#787c97" stop-opacity=".5"/>
+      <stop offset=".86" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".99" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H720V160H0Z"/>
+  <path fill="url(#mirror)" d="M0 51C111 147 185 16 314 72S497 114 574 63Q648 16 720 79V160H0Z"/>
+  <path fill="url(#prism)" d="M0 50C111 146 185 15 314 71S497 113 574 62Q648 15 720 78V94Q659 22 574 67C503 110 461 161 314 81S108 167 0 60Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.2" d="M0 49C111 145 185 14 314 70S497 112 574 61Q648 14 720 77"/>
+  <path fill="none" stroke="url(#prism)" stroke-width="2.5" opacity=".88" d="M0 42C111 137 185 8 314 66S497 111 574 58Q648 8 720 65"/>
+  <path fill="url(#fold)" opacity=".72" d="M0 0H720V160H0Z"/>
+</svg>

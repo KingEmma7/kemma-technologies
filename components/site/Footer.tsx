@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { Brand } from "./Brand";
+import { EditionSwitcher } from "./EditionSwitcher";
 
 export function Footer() {
   return (
@@ -15,6 +16,7 @@ export function Footer() {
         <Link href="/contact">Contact</Link>
         <a href="#top">Back to top</a>
       </div>
+      <EditionSwitcher />
     </footer>
   );
 }

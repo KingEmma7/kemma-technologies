@@ -1,0 +1,106 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.avatar {
+  --size: clamp(124px, 13vw, 168px);
+  text-align: center;
+  /* Reserve two lines for expanded examples, so the next section stays put. */
+  min-block-size: calc(var(--size) + 92px);
+}
+
+.avatar > summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  color: rgba(245, 245, 247, 0.76);
+  padding: 0;
+  border-radius: var(--space-2);
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.avatar > summary::-webkit-details-marker {
+  display: none;
+}
+
+.avatar > summary:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: var(--space-1);
+}
+
+.body {
+  width: min(100%, var(--size));
+  overflow: visible;
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.48));
+}
+
+.caption {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  font-size: clamp(15px, 1.25vw, 18px);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.caption svg {
+  flex: none;
+}
+
+.avatar[open] .caption svg {
+  transform: rotate(180deg);
+}
+
+.avatar[open] > summary,
+.avatar > summary:is(:hover, :focus-visible) {
+  color: #f5f5f7;
+}
+
+.avatar > p {
+  max-width: 23ch;
+  margin: var(--space-2) auto 0;
+  color: rgba(245, 245, 247, 0.68);
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (max-width: 940px) {
+  .avatar {
+    min-block-size: calc(var(--size) + 120px);
+  }
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-2);
+  }
+
+  .avatar {
+    --size: clamp(100px, 30vw, 136px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eyes {
+    transition: transform 110ms ease-out;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  .avatar > summary:active .eyes {
+    scale: 1 0.35;
+  }
+
+  .caption svg {
+    transition: transform 180ms ease-out;
+  }
+}

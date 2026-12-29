@@ -55,7 +55,7 @@ export default function AboutPage() {
           <p className="context-label section-label">How we work</p>
           <div className="principle-grid">
             {principles.map(([title, body]) => (
-              <div key={title}>
+              <div className="glass-card" key={title}>
                 <h2>{title}</h2>
                 <p>{body}</p>
               </div>
