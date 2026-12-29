@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "./ContentFragment";
 import type { ProjectMeta } from "@/lib/projects";
 import { projectPresentation } from "./project-presentation";
 
@@ -75,7 +75,7 @@ export async function CaseStudyBody({
           </p>
         </aside>
         <div className="case-prose">
-          <MDXRemote source={content} />
+          <ContentFragment source={content} />
         </div>
       </div>
       {meta.screenshots && meta.screenshots.length > 0 && (

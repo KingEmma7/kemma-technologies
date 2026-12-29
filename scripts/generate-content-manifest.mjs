@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { compileContentFragments } from "./compile-content-fragments.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -10,16 +11,15 @@ async function readTextFiles(dir, extensions) {
   const files = entries
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .filter((name) => extensions.includes(path.extname(name)));
+    .filter((name) => extensions.includes(path.extname(name)))
+    .sort();
 
+  // Read in parallel but insert in sorted order so the generated manifest is deterministic.
+  const sources = await Promise.all(files.map((file) => readFile(path.join(absoluteDir, file), "utf8")));
   const map = {};
-  await Promise.all(
-    files.map(async (file) => {
-      const slug = path.basename(file, path.extname(file));
-      const absolutePath = path.join(absoluteDir, file);
-      map[slug] = await readFile(absolutePath, "utf8");
-    }),
-  );
+  files.forEach((file, index) => {
+    map[path.basename(file, path.extname(file))] = sources[index];
+  });
 
   return map;
 }
@@ -47,6 +47,7 @@ export const PUBLIC_BASE64_BY_PATH = ${JSON.stringify({ "design/kemma-original.p
   const outDir = path.dirname(outPath);
   await mkdir(outDir, { recursive: true });
   await writeFile(outPath, generated);
+  await compileContentFragments(projects, articles, outDir);
 }
 
 await main();

@@ -1,11 +1,11 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Brand } from "./Brand";
-import { Appearance } from "./Appearance";
-import { PaletteSwitcher } from "./PaletteSwitcher";
+import { DistortionWaveButton } from "./DistortionWaveButton";
 
 const links = [
   { href: "/work", label: "Work" },
@@ -18,85 +18,65 @@ const links = [
 
 export function Navigation() {
   const pathname = usePathname();
-  // A route change naturally remounts only the menu, keeping appearance stable.
-  return (
-    <header className="header wrap" id="top">
-      <Brand />
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-      <div className="header-actions">
-        <PaletteSwitcher />
-        <Appearance />
-        <Link className="contact-link" href="/contact" aria-label="Request a quote">
-          Quote
-        </Link>
-        <MobileMenu key={pathname} />
-      </div>
-    </header>
-  );
-}
+  const menu = useRef<HTMLDetailsElement>(null);
+  const closeMenu = () => {
+    if (menu.current) menu.current.open = false;
+  };
 
-function MobileMenu() {
-  const [open, setOpen] = useState(false);
-  const holder = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => {
-      if (e.target instanceof Node && !holder.current?.contains(e.target))
-        setOpen(false);
+    const element = menu.current;
+    if (!element) return;
+    const close = (e: Event) => {
+      if (e.target instanceof Node && !element.contains(e.target)) element.open = false;
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        button.current?.focus();
+      if (element.open && e.key === "Escape") {
+        element.open = false;
+        element.querySelector("summary")?.focus();
       }
     };
-    const desktop = matchMedia("(min-width: 1001px)");
-    const resize = () => {
-      if (desktop.matches) setOpen(false);
-    };
+    const desktop = matchMedia("(min-width: 961px)");
     document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
     document.addEventListener("keydown", key);
-    desktop.addEventListener("change", resize);
+    desktop.addEventListener("change", closeMenu);
     return () => {
       document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
       document.removeEventListener("keydown", key);
-      desktop.removeEventListener("change", resize);
+      desktop.removeEventListener("change", closeMenu);
     };
-  }, [open]);
+  }, [pathname]);
+
+  const navLinks = links.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={pathname.startsWith(href) ? "page" : undefined}
+      onClick={closeMenu}
+    >
+      {label}
+    </Link>
+  ));
+
   return (
-    <div className="mobile-menu" ref={holder}>
-      <button
-        ref={button}
-        className="menu-toggle"
-        aria-label={open ? "Close navigation" : "Open navigation"}
-        aria-expanded={open}
-        aria-controls="mobile-nav"
-        onClick={() => setOpen(!open)}
-      >
-        <span />
-        <span />
-      </button>
-      <nav id="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-        {links.map((link) => (
-          <Link href={link.href} key={link.href} onClick={() => setOpen(false)}>
-            {link.label}
-          </Link>
-        ))}
-        <Link href="/contact" onClick={() => setOpen(false)}>
-          Request a quote
-        </Link>
-      </nav>
-    </div>
+    <header className="site-header wrap">
+      <Brand />
+      <nav className="desktop-nav" aria-label="Main navigation">{navLinks}</nav>
+      <div className="header-actions">
+        <DistortionWaveButton className="solid-button contact-link" href="/pricing">
+          Request a quote <ArrowUpRight size={17} aria-hidden="true" />
+        </DistortionWaveButton>
+        <details className="mobile-menu" key={pathname} ref={menu}>
+          <summary aria-label="Navigation menu"><span /><span /></summary>
+          <nav aria-label="Mobile navigation">
+            {navLinks}
+            <Link href="/contact" onClick={closeMenu}>
+              Contact <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </nav>
+        </details>
+      </div>
+    </header>
   );
 }

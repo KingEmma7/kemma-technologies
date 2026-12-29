@@ -19,4 +19,17 @@ describe("project content", () => {
     expect(items.find((item) => item.id === "57republic")?.owner).toBe("client");
     expect(items.find((item) => item.id === "giveaways-live")?.status).toBe("in-development");
   });
+
+  it("pins same-year work to the live site order", () => {
+    const slugs = getAllProjects().map((project) => project.slug);
+
+    expect(slugs).toEqual([
+      "57republic",
+      "isgm-platform",
+      "estees-bakery",
+      "constract",
+      "kofi-asiedu-mahama",
+      "ars-wovenu-memorial-chapel",
+    ]);
+  });
 });

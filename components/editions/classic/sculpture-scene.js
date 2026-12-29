@@ -85,6 +85,8 @@ function createLenses(group, resources) {
 
 /** @param {HTMLElement} host @param {() => void} unavailable */
 export function createSculpture(host, unavailable) {
+  const edition = host.closest(".classic-edition");
+  if (!edition) return;
   const events = new AbortController();
   const on = (target, name, listener) =>
     target.addEventListener(name, listener, { signal: events.signal });
@@ -178,8 +180,8 @@ export function createSculpture(host, unavailable) {
     else render();
   }
   function applyTheme() {
-    const styles = getComputedStyle(document.documentElement);
-    const dark = document.documentElement.dataset.theme === "dark";
+    const styles = getComputedStyle(edition);
+    const dark = edition.dataset.classicTheme === "dark";
     materials.forEach(({ material, index, surface }) => {
       material.color.set(styles.getPropertyValue(LENS_COLORS[index]).trim());
       if (surface) material.opacity = transparency.matches ? 1 : dark ? 0.8 : 0.7;
@@ -256,8 +258,10 @@ export function createSculpture(host, unavailable) {
   }, { threshold: 0.05 });
   observer.observe(host);
   on(document, "visibilitychange", sync);
-  on(document, "kemma:palette", applyTheme);
-  on(document, "kemma:theme", applyTheme);
+  const appearance = new MutationObserver(applyTheme);
+  appearance.observe(edition, {
+    attributeFilter: ["data-classic-palette", "data-classic-theme"],
+  });
   on(media, "change", sync);
   on(transparency, "change", applyTheme);
   on(renderer.domElement, "webglcontextlost", (event) => {
@@ -275,6 +279,7 @@ export function createSculpture(host, unavailable) {
     events.abort();
     cancelAnimationFrame(frame);
     observer.disconnect();
+    appearance.disconnect();
     resize.disconnect();
     resources.forEach((item) => item.dispose());
     env.dispose();

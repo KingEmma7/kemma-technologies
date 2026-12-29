@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Generated content
+/lib/generated/content-fragments.mjs
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

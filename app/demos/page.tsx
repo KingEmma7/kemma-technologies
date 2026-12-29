@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { DistortionWaveButton } from "@/components/site/DistortionWaveButton";
 import { PageIntro } from "@/components/site/PageIntro";
 import { demos, demoEnquiry } from "@/lib/demos";
 import { pageMetadata } from "@/lib/seo";
@@ -25,12 +27,12 @@ export default function DemosPage() {
       </div>
       <section className={`wrap ${styles.gallery}`} aria-label="Explore website demos">
         {demos.map((demo) => (
-          <article className={styles.demo} id={demo.id} key={demo.id} aria-labelledby={`${demo.id}-title`}>
+          <article className={`glass-card ${styles.demo}`} id={demo.id} key={demo.id} aria-labelledby={`${demo.id}-title`}>
             <a className={styles.preview} href={`/demo-sites/${demo.id}/index.html#/`} aria-label={`Open ${demo.name} demo`}>
               <Image
                 src={demo.image}
                 alt={demo.imageAlt}
-                sizes="(max-width: 760px) 90vw, 57vw"
+                sizes="(max-width: 900px) 90vw, 50vw"
               />
             </a>
             <div className={styles.details}>
@@ -42,7 +44,9 @@ export default function DemosPage() {
                 {demo.features.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>
               <div className={styles.actions}>
-                <a className="solid-button" href={`/demo-sites/${demo.id}/index.html#/`}>Try {demo.name}</a>
+                <DistortionWaveButton className="solid-button" href={`/demo-sites/${demo.id}/index.html#/`}>
+                  Try {demo.name} <ArrowUpRight size={17} aria-hidden="true" />
+                </DistortionWaveButton>
                 <a className="text-link" href={demoEnquiry(demo.name)}>Request a quote for a similar site</a>
               </div>
             </div>
@@ -52,7 +56,9 @@ export default function DemosPage() {
       <section className={`wrap ${styles.enquiry}`}>
         <h2>Make it yours.</h2>
         <p>Tell us what you’d like people to do on your website. Emmanuel will review your requirements and send you a personalised quote.</p>
-        <Link className="text-link" href="/contact">Request a quote</Link>
+        <DistortionWaveButton className="solid-button" href="/contact">
+          Request a quote <ArrowUpRight size={17} aria-hidden="true" />
+        </DistortionWaveButton>
       </section>
     </>
   );

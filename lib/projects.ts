@@ -2,6 +2,7 @@ import { z } from "zod";
 import { parse as parseYaml } from "yaml";
 import { PRODUCTS, type Product } from "./products";
 import { PROJECT_MDX_BY_SLUG } from "./generated/content-manifest";
+import { splitProjectSource } from "./content-sources.mjs";
 
 /**
  * What kind of work a project is. A project can be more than one — ISGM is both
@@ -48,17 +49,32 @@ const projectSchema = z.object({
 // client before publishing. Do not invent or round up numbers.
 export type ProjectMeta = z.infer<typeof projectSchema> & { slug: string };
 
+// Same-year ties follow this list so /work stays in the order the live site already shows.
+const SAME_YEAR_ORDER = [
+  "57republic",
+  "isgm-platform",
+  "estees-bakery",
+  "constract",
+  "kofi-asiedu-mahama",
+  "ars-wovenu-memorial-chapel",
+] as const;
+
+function sameYearOrder(slug: string) {
+  const index = (SAME_YEAR_ORDER as readonly string[]).indexOf(slug);
+  return index === -1 ? SAME_YEAR_ORDER.length : index;
+}
+
 function parseProjectFile(raw: string, filename: string): { data: unknown; content: string } | null {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
-  if (!match) {
+  const source = splitProjectSource(raw);
+  if (!source) {
     console.warn(`[projects] Missing frontmatter block in ${filename}`);
     return null;
   }
 
   try {
     return {
-      data: parseYaml(match[1]),
-      content: raw.slice(match[0].length),
+      data: parseYaml(source.frontmatter),
+      content: source.body,
     };
   } catch (error) {
     console.warn(`[projects] Invalid YAML in ${filename}:`, error);
@@ -80,7 +96,7 @@ export function getAllProjects(): ProjectMeta[] {
       return { slug, ...parsed.data } satisfies ProjectMeta;
     })
     .filter((p): p is ProjectMeta => p !== null)
-    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || sameYearOrder(a.slug) - sameYearOrder(b.slug));
 }
 
 export function getProjectBySlug(slug: string): { meta: ProjectMeta; content: string } | null {

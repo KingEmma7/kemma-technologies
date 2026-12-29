@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ContentFragment } from "@/components/site/ContentFragment";
+import { splitArticleBlocks, splitArticleTable } from "@/lib/content-sources.mjs";
 import { pageMetadata } from "@/lib/seo";
 import { ARTICLE_MD_BY_SLUG } from "@/lib/generated/content-manifest";
-import styles from "./page.module.css";
+import styles from "../article.module.css";
 
 const title = "Six weeks of open-source contribution: 38 PRs, 31 merged";
 const cover = "/editorial/open-source-six-weeks-cover.png";
@@ -25,9 +26,7 @@ const slug = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/ +/g, "-");
 
 function ArticleTable({ block, caption }: { block: string; caption: string }) {
-  const rows = block.split("\n").map((row) =>
-    row.split("|").slice(1, -1).map((cell) => cell.trim()),
-  );
+  const rows = splitArticleTable(block);
 
   return (
     <div className={styles.tableWrap} role="region" aria-label={`${caption}; scroll horizontally for all columns`} tabIndex={0}>
@@ -50,26 +49,26 @@ function ArticleTable({ block, caption }: { block: string; caption: string }) {
 
 export default async function SixWeeksArticle() {
   const source = ARTICLE_MD_BY_SLUG["six-weeks-of-open-source-contribution"];
-  const [titleBlock, byline, ...body] = source.trim().split(/\n\n/);
+  const [titleBlock, byline, ...body] = splitArticleBlocks(source);
   const headings = body.filter((block) => block.startsWith("## ")).map((block) => block.slice(3));
   let tableIndex = 0;
 
   return (
-    <article className={styles.article}>
+    <article className={`wrap ${styles.article}`}>
       <header className={styles.header}>
         <nav className={styles.series} aria-label="Breadcrumb">
           <Link href="/blog">Blog</Link> / <Link href="/blog/series/open-source-everyday">Open Source Everyday</Link> / Six-week review
         </nav>
         <h1>{titleBlock.replace(/^# /, "")}</h1>
-        <div className={styles.byline}><MDXRemote source={byline} /></div>
+        <div className={styles.byline}><ContentFragment source={byline} /></div>
       </header>
-      <figure className={styles.cover}>
+      <figure className={`glass-card ${styles.cover}`}>
         <Image
           src={cover}
           alt="Open Source Everyday. Six weeks in open source: 38 pull requests submitted, 31 merged, an 81.6% merge rate across 29 repositories. Original portrait of Emmanuel Tagbor."
           width={1672}
           height={941}
-          priority
+          preload
           unoptimized
         />
         <figcaption>Submissions 7 September–18 October; outcomes checked 19 October 2026.</figcaption>
@@ -88,7 +87,7 @@ export default async function SixWeeksArticle() {
               const caption = tableIndex++ === 0 ? "Six-week contribution record as of 19 October 2026" : "Weekly submissions, 7 September–18 October 2026";
               return <ArticleTable key={index} block={block} caption={caption} />;
             }
-            return <MDXRemote key={index} source={block} />;
+            return <ContentFragment key={index} source={block} />;
           })}
           <Link className={styles.back} href="/blog/series/open-source-everyday">← Back to Open Source Everyday</Link>
         </div>

@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { SITE } from "@/lib/site";
 import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { themeScript } from "@/components/site/theme";
+import { DEFAULT_THEME } from "@/components/site/theme";
 
 const instrument = localFont({
   src: [
@@ -61,13 +61,11 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      data-theme="light"
-      data-palette="powder"
-      suppressHydrationWarning
+      data-theme={DEFAULT_THEME}
+      data-scroll-behavior="smooth"
       className={instrument.variable}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -79,7 +77,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
         />
       </head>
-      <body>
+      <body id="top">
         <a href="#main" className="skip-link">
           Skip to main content
         </a>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { MosaicRevealImage } from "./MosaicRevealImage";
+import { DistortionWaveButton } from "./DistortionWaveButton";
 import Link from "next/link";
 import type { WorkItem } from "@/lib/projects";
 import { projectPresentation } from "./project-presentation";
@@ -29,13 +30,13 @@ export function WorkIndex({ items }: { items: WorkItem[] }) {
     <section className="work-index wrap" aria-label="Portfolio">
       <div className="work-filters" role="group" aria-label="Filter work">
         {filters.map((option) => (
-          <button
+          <DistortionWaveButton
             key={option.id}
             aria-pressed={filter === option.id}
             onClick={() => setFilter(option.id)}
           >
             {option.label}
-          </button>
+          </DistortionWaveButton>
         ))}
       </div>
       <p className="work-result-count" role="status">
@@ -48,11 +49,9 @@ export function WorkIndex({ items }: { items: WorkItem[] }) {
             <>
               {display?.image && (
                 <div className={`index-image ${display.tone}`}>
-                  <Image
+                  <MosaicRevealImage
                     src={display.image}
                     alt={display.alt ?? item.title}
-                    width={1274}
-                    height={716}
                     sizes="(max-width: 760px) 90vw, 45vw"
                   />
                 </div>
@@ -78,11 +77,11 @@ export function WorkIndex({ items }: { items: WorkItem[] }) {
             </>
           );
           return item.href ? (
-            <Link className="index-project" key={item.id} href={item.href}>
+            <Link className="index-project glass-card" key={item.id} href={item.href}>
               {content}
             </Link>
           ) : (
-            <article className="index-project" key={item.id}>
+            <article className="index-project glass-card" key={item.id}>
               {content}
             </article>
           );

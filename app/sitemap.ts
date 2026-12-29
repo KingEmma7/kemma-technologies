@@ -1,11 +1,18 @@
 import type { MetadataRoute } from "next";
 import { articles, openSourceSeries, standaloneArticles } from "@/lib/editorial";
+import { EDITIONS } from "@/lib/editions";
 import { SITE } from "@/lib/site";
 import { getAllProjects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE.url}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE.url}/editions`, changeFrequency: "yearly", priority: 0.5 },
+    ...EDITIONS.filter(({ status }) => status === "archive").map(({ href }) => ({
+      url: `${SITE.url}${href}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    })),
     { url: `${SITE.url}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/services`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/work`, changeFrequency: "weekly", priority: 0.9 },
